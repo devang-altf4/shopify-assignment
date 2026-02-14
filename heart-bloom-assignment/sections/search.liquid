@@ -1,0 +1,178 @@
+{% comment %}
+  Heart & Bloom — Search Section
+  Styled search page with branded results grid
+{% endcomment %}
+
+<section class="search-page section-padding">
+  <div class="search-page__header section-heading">
+    <h1>Search</h1>
+  </div>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+    <div class="search-page__input-wrap">
+      <svg class="search-page__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="Search for kits, activities, age groups..."
+        class="search-page__input"
+        aria-label="Search"
+      >
+      <button type="submit" class="btn btn--primary">Search</button>
+    </div>
+  </form>
+
+  {% if search.performed %}
+    {% if search.results_count == 0 %}
+      <div class="search-page__empty">
+        <span class="search-page__empty-icon">🔍</span>
+        <p>No results found for "<strong>{{ search.terms }}</strong>"</p>
+        <p class="search-page__suggestion">Try searching for "activity kit" or a specific age range like "0-1 years"</p>
+      </div>
+    {% else %}
+      <p class="search-page__count">{{ search.results_count }} result{{ search.results_count | pluralize: '', 's' }} for "<strong>{{ search.terms }}</strong>"</p>
+
+      <div class="search-page__results">
+        {% paginate search.results by 12 %}
+          {% for result in search.results %}
+            <a href="{{ result.url }}" class="product-card card">
+              <div class="product-card__image">
+                {% assign featured_image = result.featured_image | default: result.image %}
+                {% if featured_image %}
+                  {{ featured_image | image_url: width: 400 | image_tag: loading: 'lazy' }}
+                {% else %}
+                  <div class="product-card__placeholder">
+                    {% if result.price %}🧩{% else %}📄{% endif %}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__title">{{ result.title }}</h3>
+                {% if result.price %}
+                  <p class="product-card__price price price--small">{{ result.price | money }}</p>
+                {% else %}
+                  <p class="product-card__excerpt">{{ result.content | strip_html | truncatewords: 15 }}</p>
+                {% endif %}
+              </div>
+            </a>
+          {% endfor %}
+
+          {% if paginate.pages > 1 %}
+            <div class="search-page__pagination">
+              {{ paginate | default_pagination }}
+            </div>
+          {% endif %}
+        {% endpaginate %}
+      </div>
+    {% endif %}
+  {% endif %}
+</section>
+
+{% stylesheet %}
+  .search-page__form {
+    max-width: 600px;
+    margin: 0 auto var(--space-2xl);
+  }
+
+  .search-page__input-wrap {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    transition: border-color var(--transition-fast);
+    background: #fff;
+  }
+
+  .search-page__input-wrap:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(232, 160, 191, 0.15);
+  }
+
+  .search-page__icon {
+    color: var(--color-warm-gray);
+    flex-shrink: 0;
+    margin-right: 0.5rem;
+  }
+
+  .search-page__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 0.75rem 0;
+    background: transparent;
+  }
+
+  .search-page__count {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    color: var(--color-warm-gray);
+    font-size: 0.9375rem;
+  }
+
+  .search-page__results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .search-page__empty {
+    text-align: center;
+    padding: var(--space-3xl) 0;
+  }
+
+  .search-page__empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--space-md);
+  }
+
+  .search-page__suggestion {
+    font-size: 0.875rem;
+    color: var(--color-warm-gray);
+    margin-top: var(--space-sm);
+  }
+
+  .search-page__pagination {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-top: var(--space-xl);
+  }
+
+  .search-page__pagination a,
+  .search-page__pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    margin: 0 2px;
+    font-size: 0.875rem;
+    text-decoration: none;
+    color: var(--color-charcoal);
+  }
+
+  .search-page__pagination a:hover { background: var(--color-cream); }
+  .search-page__pagination .current { background: var(--color-primary); color: #fff; }
+
+  @media (max-width: 1024px) {
+    .search-page__results { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .search-page__results {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-sm);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

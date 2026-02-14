@@ -1,0 +1,15 @@
+{
+    "name": "Contact",
+    "sections": {
+        "main": {
+            "type": "contact-section",
+            "settings": {
+                "heading": "We'd Love to Hear From You",
+                "subheading": "Questions about our kits? Need help choosing the right one? We're here to help!"
+            }
+        }
+    },
+    "order": [
+        "main"
+    ]
+}

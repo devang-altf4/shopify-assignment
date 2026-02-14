@@ -1,0 +1,259 @@
+{% comment %}
+  Heart & Bloom — Footer Section
+  Multi-column responsive footer with brand info, links, and trust
+{% endcomment %}
+
+<footer class="footer full-width">
+  <div class="footer__inner">
+    <!-- Brand column -->
+    <div class="footer__col footer__brand-col">
+      <div class="footer__brand">
+        <span class="footer__brand-icon">🌸</span>
+        <span class="footer__brand-name">Heart & Bloom</span>
+      </div>
+      <p class="footer__about">
+        Nurturing every milestone with thoughtfully designed developmental activity kits for children aged 0–10 years.
+      </p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram" class="footer__social-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="footer__social-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer__col">
+      <h4 class="footer__heading">Quick Links</h4>
+      <ul class="footer__links">
+        <li><a href="{{ routes.root_url }}">Home</a></li>
+        <li><a href="{{ routes.collections_url }}">Shop All Kits</a></li>
+        <li><a href="/pages/about">About Us</a></li>
+        <li><a href="/pages/faq">FAQ</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Policies -->
+    <div class="footer__col">
+      <h4 class="footer__heading">Policies</h4>
+      <ul class="footer__links">
+        <li><a href="/policies/shipping-policy">Shipping Policy</a></li>
+        <li><a href="/policies/refund-policy">Return & Refund</a></li>
+        <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+      </ul>
+    </div>
+
+    <!-- Trust column -->
+    <div class="footer__col">
+      <h4 class="footer__heading">We Promise</h4>
+      <ul class="footer__trust-list">
+        <li class="footer__trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% Safe Materials
+        </li>
+        <li class="footer__trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Expert-Designed Kits
+        </li>
+        <li class="footer__trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Free Shipping Across India
+        </li>
+        <li class="footer__trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Easy 7-Day Returns
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer__bottom">
+    <div class="footer__bottom-inner">
+      <p class="footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+      </p>
+      {% if section.settings.show_payment_icons %}
+        <div class="footer__payment">
+          {% for type in shop.enabled_payment_types %}
+            {{ type | payment_type_svg_tag }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .footer {
+    background: var(--color-charcoal);
+    color: #fff;
+    margin-top: auto;
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: var(--space-2xl);
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--page-margin);
+  }
+
+  @media (max-width: 1024px) {
+    .footer__inner {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      padding: var(--space-2xl) var(--page-margin);
+    }
+  }
+
+  /* Brand column */
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .footer__brand-icon { font-size: 1.5rem; }
+
+  .footer__brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .footer__about {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    margin-bottom: var(--space-md);
+  }
+
+  .footer__social {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .footer__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    transition: background var(--transition-fast);
+  }
+
+  .footer__social-link:hover {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  /* Links */
+  .footer__heading {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    color: #fff;
+  }
+
+  .footer__links {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer__links li { margin-bottom: 0.5rem; }
+
+  .footer__links a {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .footer__links a:hover { color: var(--color-primary); }
+
+  /* Trust items */
+  .footer__trust-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer__trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer__trust-item svg { color: var(--color-secondary); flex-shrink: 0; }
+
+  /* Bottom bar */
+  .footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer__bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--space-md) var(--page-margin);
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .footer__copyright {
+    font-size: 0.8125rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer__payment {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .footer__payment svg { width: 2.25rem; height: auto; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

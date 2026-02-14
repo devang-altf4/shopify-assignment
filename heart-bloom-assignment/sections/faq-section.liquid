@@ -1,0 +1,208 @@
+{% comment %}
+  Heart & Bloom — FAQ Section
+  Accordion FAQ using native <details>/<summary> — no JS required
+{% endcomment %}
+
+<section class="faq-page section-padding">
+  <div class="faq-page__header section-heading">
+    <span class="faq-page__label">FAQ</span>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.subheading }}</p>
+  </div>
+
+  <div class="faq-page__list">
+    {% for block in section.blocks %}
+      <details class="faq-page__item" {{ block.shopify_attributes }}>
+        <summary class="faq-page__question">
+          <span>{{ block.settings.question }}</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="faq-page__answer">
+          {{ block.settings.answer }}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+
+  <div class="faq-page__contact">
+    <p>Still have questions?</p>
+    <a href="/pages/contact" class="btn btn--outline">Contact Us</a>
+  </div>
+</section>
+
+{% stylesheet %}
+  .faq-page__label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-sm);
+  }
+
+  .faq-page__list {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .faq-page__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq-page__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg) 0;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--transition-fast);
+  }
+
+  .faq-page__question::-webkit-details-marker { display: none; }
+
+  .faq-page__question:hover { color: var(--color-primary-dark); }
+
+  .faq-page__question svg {
+    transition: transform var(--transition-base);
+    flex-shrink: 0;
+    color: var(--color-warm-gray);
+  }
+
+  .faq-page__item[open] .faq-page__question svg {
+    transform: rotate(180deg);
+  }
+
+  .faq-page__answer {
+    padding-bottom: var(--space-lg);
+    font-size: 0.9375rem;
+    color: var(--color-warm-gray);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  .faq-page__contact {
+    text-align: center;
+    margin-top: var(--space-3xl);
+    padding: var(--space-2xl);
+    background: var(--color-cream);
+    border-radius: var(--radius-lg);
+  }
+
+  .faq-page__contact p {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    margin-bottom: var(--space-md);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Everything you need to know about Heart & Bloom kits"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What age groups do you cater to?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>We offer developmental activity kits for children aged 0 to 10 years. Each kit is specifically designed for a one-year age range to ensure all activities are perfectly suited for your child's developmental stage.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "What age groups do you cater to?",
+            "answer": "<p>We offer developmental activity kits for children aged 0 to 10 years. Each kit is specifically designed for a one-year age range to ensure all activities are perfectly suited for your child's developmental stage.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What's included in each kit?",
+            "answer": "<p>Each kit includes 50+ curated activities, a parent guide booklet, art & craft supplies, puzzles & manipulatives, activity cards with detailed instructions, and progress tracking stickers. Everything you need for months of purposeful play!</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Are the materials safe for children?",
+            "answer": "<p>Absolutely! All materials used in our kits are 100% non-toxic, BPA-free, and tested to meet international child safety standards. We use eco-friendly, sustainable materials wherever possible.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How much does a kit cost?",
+            "answer": "<p>Each Heart & Bloom kit is priced at ₹5,500. This includes free shipping across India. Given the 50+ activities and months of developmental play, it works out to incredible value.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes! We offer free shipping on all orders across India. Your kit will typically arrive within 5-7 business days.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We offer a hassle-free 7-day return policy. If you're not completely satisfied with your kit, simply contact us within 7 days of delivery for a full refund or exchange.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy kits for multiple age groups?",
+            "answer": "<p>Of course! Many families purchase multiple kits for siblings or to have activities ready as their child grows. Each kit is independently designed, so they complement each other beautifully.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Who designs the activities?",
+            "answer": "<p>Our activities are designed in collaboration with child psychologists, early childhood educators, and developmental specialists. Every activity is research-backed to target specific developmental milestones.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

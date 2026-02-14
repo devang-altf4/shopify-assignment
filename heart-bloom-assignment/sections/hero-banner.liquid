@@ -1,0 +1,249 @@
+{% comment %}
+  Heart & Bloom — Hero Banner Section
+  Full-width hero with gradient background, heading, and CTA
+{% endcomment %}
+
+<section class="hero full-width" id="hero-banner">
+  <div class="hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge badge badge--trust">🌿 For Ages 0–10 Years</span>
+      <h1 class="hero__title">{{ section.settings.heading }}</h1>
+      <p class="hero__subtitle">{{ section.settings.subheading }}</p>
+      <div class="hero__cta">
+        {% if section.settings.button_text != blank %}
+          <a href="{{ section.settings.button_link }}" class="btn btn--primary btn--large">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_button_text != blank %}
+          <a href="{{ section.settings.secondary_button_link }}" class="btn btn--outline btn--large">
+            {{ section.settings.secondary_button_text }}
+          </a>
+        {% endif %}
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <strong>10+</strong>
+          <span>Age-Specific Kits</span>
+        </div>
+        <div class="hero__stat">
+          <strong>50+</strong>
+          <span>Activities Per Kit</span>
+        </div>
+        <div class="hero__stat">
+          <strong>100%</strong>
+          <span>Safe Materials</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__visual-card">
+        <div class="hero__emoji-grid">
+          <span class="hero__emoji">🧩</span>
+          <span class="hero__emoji">🎨</span>
+          <span class="hero__emoji">📚</span>
+          <span class="hero__emoji">🌱</span>
+          <span class="hero__emoji hero__emoji--center">🌸</span>
+          <span class="hero__emoji">✂️</span>
+          <span class="hero__emoji">🔢</span>
+          <span class="hero__emoji">🎵</span>
+          <span class="hero__emoji">🧸</span>
+        </div>
+        <p class="hero__visual-caption">Developmental Activity Kit</p>
+        <p class="hero__visual-price">₹5,500 per kit</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .hero {
+    background: linear-gradient(135deg, #FFF0E8 0%, #FAD9E3 40%, #EDD8F5 100%);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--space-4xl) var(--page-margin);
+    align-items: center;
+  }
+
+  .hero__badge {
+    margin-bottom: var(--space-md);
+    font-size: 0.8125rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.15;
+    margin-bottom: var(--space-md);
+    color: var(--color-charcoal);
+  }
+
+  .hero__subtitle {
+    font-size: 1.0625rem;
+    color: var(--color-warm-gray);
+    line-height: 1.6;
+    margin-bottom: var(--space-xl);
+    max-width: 480px;
+  }
+
+  .hero__cta {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .hero__stats {
+    display: flex;
+    gap: var(--space-xl);
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__stat strong {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-charcoal);
+  }
+
+  .hero__stat span {
+    font-size: 0.75rem;
+    color: var(--color-warm-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Visual card */
+  .hero__visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__visual-card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    border: 1px solid rgba(0,0,0,0.06);
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+  }
+
+  .hero__emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__emoji {
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #FFF0E8, #F3E5F5);
+    border-radius: var(--radius-md);
+    margin: 0 auto;
+    border: 1px solid rgba(199, 104, 143, 0.1);
+  }
+
+  .hero__emoji--center {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    font-size: 2.25rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 16px rgba(232, 160, 191, 0.4);
+  }
+
+  .hero__visual-caption {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-charcoal);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero__visual-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  @media (max-width: 768px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      padding: var(--space-2xl) var(--page-margin);
+      gap: var(--space-xl);
+      text-align: center;
+    }
+
+    .hero__subtitle { margin-left: auto; margin-right: auto; }
+    .hero__cta { justify-content: center; }
+    .hero__stats { justify-content: center; }
+    .hero__visual { order: -1; }
+
+    .hero__visual-card {
+      max-width: 260px;
+      padding: var(--space-lg);
+    }
+
+    .hero__emoji { width: 48px; height: 48px; font-size: 1.5rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Nurture Every Milestone With Purposeful Play"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Expert-designed developmental activity kits that grow with your child. Each kit is packed with age-appropriate activities to spark curiosity and build essential skills."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Primary button",
+      "default": "Shop All Kits"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary button",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

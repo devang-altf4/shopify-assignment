@@ -1,0 +1,74 @@
+{
+    "name": "About",
+    "sections": {
+        "main": {
+            "type": "about-page",
+            "blocks": {
+                "v1": {
+                    "type": "value",
+                    "settings": {
+                        "emoji": "🌱",
+                        "title": "Age-Appropriate Design",
+                        "description": "Every activity targets specific milestones for your child's developmental stage"
+                    }
+                },
+                "v2": {
+                    "type": "value",
+                    "settings": {
+                        "emoji": "🔬",
+                        "title": "Research-Backed",
+                        "description": "Created in collaboration with child psychologists and early education experts"
+                    }
+                },
+                "v3": {
+                    "type": "value",
+                    "settings": {
+                        "emoji": "🛡️",
+                        "title": "Safe & Sustainable",
+                        "description": "100% non-toxic, eco-friendly materials that are safe for little hands"
+                    }
+                },
+                "v4": {
+                    "type": "value",
+                    "settings": {
+                        "emoji": "💛",
+                        "title": "Parent-Friendly",
+                        "description": "Clear instructions and parent guides — no prep or expertise needed"
+                    }
+                },
+                "v5": {
+                    "type": "value",
+                    "settings": {
+                        "emoji": "🎯",
+                        "title": "Skill-Focused",
+                        "description": "Each kit targets cognitive, motor, language, and social skills development"
+                    }
+                },
+                "v6": {
+                    "type": "value",
+                    "settings": {
+                        "emoji": "🇮🇳",
+                        "title": "Made in India",
+                        "description": "Proudly designed and manufactured in India with local artisans"
+                    }
+                }
+            },
+            "block_order": [
+                "v1",
+                "v2",
+                "v3",
+                "v4",
+                "v5",
+                "v6"
+            ],
+            "settings": {
+                "heading": "Nurturing Growth, One Activity at a Time",
+                "subtitle": "We're a team of parents, educators, and child development experts who believe that the right activities at the right age can shape a child's future.",
+                "mission_text": "Heart & Bloom was born from a simple question: how can we make developmental learning accessible, joyful, and effortless for every Indian family? Our answer was to create beautifully designed, research-backed activity kits that meet children exactly where they are — and help them bloom into who they're becoming."
+            }
+        }
+    },
+    "order": [
+        "main"
+    ]
+}

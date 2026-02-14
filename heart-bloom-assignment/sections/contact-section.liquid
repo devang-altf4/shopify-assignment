@@ -1,0 +1,293 @@
+{% comment %}
+  Heart & Bloom — Contact Page Section
+  Contact form with info sidebar
+{% endcomment %}
+
+<section class="contact-page section-padding">
+  <div class="contact-page__header section-heading">
+    <span class="contact-page__label">Get in Touch</span>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.subheading }}</p>
+  </div>
+
+  <div class="contact-page__grid">
+    <!-- Contact form -->
+    <div class="contact-page__form-wrapper">
+      {% form 'contact' %}
+        {% if form.posted_successfully? %}
+          <div class="contact-page__success">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <p>Thank you for reaching out! We'll get back to you within 24 hours.</p>
+          </div>
+        {% endif %}
+
+        {% if form.errors %}
+          <div class="contact-page__errors">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div class="contact-page__field">
+          <label for="contact-name" class="contact-page__label-text">Your Name *</label>
+          <input type="text" id="contact-name" name="contact[name]" required class="contact-page__input" placeholder="Enter your name">
+        </div>
+
+        <div class="contact-page__field">
+          <label for="contact-email" class="contact-page__label-text">Email Address *</label>
+          <input type="email" id="contact-email" name="contact[email]" required class="contact-page__input" placeholder="you@example.com">
+        </div>
+
+        <div class="contact-page__field">
+          <label for="contact-phone" class="contact-page__label-text">Phone Number</label>
+          <input type="tel" id="contact-phone" name="contact[phone]" class="contact-page__input" placeholder="+91 XXXXX XXXXX">
+        </div>
+
+        <div class="contact-page__field">
+          <label for="contact-message" class="contact-page__label-text">Message *</label>
+          <textarea id="contact-message" name="contact[body]" required rows="5" class="contact-page__textarea" placeholder="Tell us how we can help..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+      {% endform %}
+    </div>
+
+    <!-- Contact info sidebar -->
+    <div class="contact-page__info">
+      <div class="contact-page__info-card">
+        <h3>Contact Information</h3>
+
+        <div class="contact-page__info-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>
+            <p class="contact-page__info-label">Email</p>
+            <p class="contact-page__info-value">hello@heartandbloom.in</p>
+          </div>
+        </div>
+
+        <div class="contact-page__info-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <div>
+            <p class="contact-page__info-label">Phone</p>
+            <p class="contact-page__info-value">+91 98765 43210</p>
+          </div>
+        </div>
+
+        <div class="contact-page__info-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <p class="contact-page__info-label">Hours</p>
+            <p class="contact-page__info-value">Mon–Sat: 10am–6pm IST</p>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="contact-page__response">
+          <p>📬 We typically respond within <strong>24 hours</strong></p>
+        </div>
+      </div>
+
+      <div class="contact-page__social-card">
+        <h4>Follow Us</h4>
+        <div class="contact-page__social-links">
+          <a href="#" class="contact-page__social-btn" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram
+          </a>
+          <a href="#" class="contact-page__social-btn" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .contact-page__label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-sm);
+  }
+
+  .contact-page__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  /* Form */
+  .contact-page__success {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: #d4edda;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+    color: #155724;
+  }
+
+  .contact-page__errors {
+    padding: var(--space-md);
+    background: #f8d7da;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+    color: #721c24;
+    font-size: 0.875rem;
+  }
+
+  .contact-page__field {
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-page__label-text {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    margin-bottom: var(--space-xs);
+  }
+
+  .contact-page__input,
+  .contact-page__textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    transition: border-color var(--transition-fast);
+    background: #fff;
+  }
+
+  .contact-page__input:focus,
+  .contact-page__textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(232, 160, 191, 0.15);
+  }
+
+  .contact-page__textarea { resize: vertical; }
+
+  /* Info sidebar */
+  .contact-page__info-card {
+    background: var(--color-cream);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-page__info-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-page__info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-page__info-item svg {
+    color: var(--color-primary-dark);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-page__info-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-warm-gray);
+    margin-bottom: 2px;
+  }
+
+  .contact-page__info-value {
+    font-weight: 500;
+    color: var(--color-charcoal);
+    font-size: 0.9375rem;
+  }
+
+  .contact-page__response {
+    font-size: 0.875rem;
+    color: var(--color-charcoal);
+  }
+
+  /* Social card */
+  .contact-page__social-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+  }
+
+  .contact-page__social-card h4 {
+    font-family: var(--font-heading);
+    margin-bottom: var(--space-md);
+  }
+
+  .contact-page__social-links {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .contact-page__social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+  }
+
+  .contact-page__social-btn:hover {
+    background: var(--color-cream);
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+
+  @media (max-width: 768px) {
+    .contact-page__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Contact Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We'd Love to Hear From You"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Questions about our kits? Need help choosing the right one? We're here to help!"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Page"
+    }
+  ]
+}
+{% endschema %}

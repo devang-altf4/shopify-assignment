@@ -1,0 +1,135 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Nurture Every Milestone With Purposeful Play",
+        "subheading": "Expert-designed developmental activity kits that grow with your child. Each kit is packed with age-appropriate activities to spark curiosity and build essential skills.",
+        "button_text": "Shop All Kits",
+        "button_link": "/collections/all",
+        "secondary_button_text": "Learn More",
+        "secondary_button_link": "/pages/about"
+      }
+    },
+    "trust_badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "100% Safe Materials",
+            "description": "Every component tested for child safety standards"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "users",
+            "title": "Expert-Designed",
+            "description": "Created by child development specialists"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "description": "Complimentary delivery across India"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "title": "Made With Love",
+            "description": "Thoughtfully crafted for every age milestone"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ],
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Shop By Age",
+        "subheading": "Each kit is carefully designed for your child's developmental stage",
+        "products_to_show": 10,
+        "show_view_all": true
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "label": "Our Mission",
+        "heading": "Every Child Deserves Purposeful Play",
+        "text": "At Heart & Bloom, we believe that the right activities at the right age can shape a child's future. Our kits are designed by child development experts to target key developmental milestones — from sensory exploration in infancy to critical thinking in pre-teens.",
+        "button_text": "About Us",
+        "button_link": "/pages/about"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My daughter absolutely loves her kit! The activities are perfectly suited for her age and keep her engaged for hours. Worth every rupee.",
+            "name": "Priya M.",
+            "detail": "Mom of a 2-year-old",
+            "rating": 5
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "As a first-time parent, I was looking for something expert-backed. Heart & Bloom delivered exactly that. The quality is outstanding.",
+            "name": "Rahul S.",
+            "detail": "Dad of a 1-year-old",
+            "rating": 5
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "We've tried other activity kits before, but nothing compares to the thoughtfulness in every Heart & Bloom kit. Highly recommended!",
+            "name": "Ananya K.",
+            "detail": "Mom of 3-year-old twins",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3"
+      ],
+      "settings": {
+        "heading": "Loved by Parents",
+        "subheading": "See what families are saying about Heart & Bloom kits"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust_badges",
+    "featured_collection",
+    "brand_story",
+    "testimonials"
+  ]
+}

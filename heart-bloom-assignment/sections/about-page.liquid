@@ -1,0 +1,316 @@
+{% comment %}
+  Heart & Bloom — About Page Section
+  Brand story, mission, values, and team
+{% endcomment %}
+
+<section class="about-page section-padding">
+  <!-- Hero -->
+  <div class="about-page__hero">
+    <span class="about-page__label">About Heart & Bloom</span>
+    <h1 class="about-page__title">{{ section.settings.heading }}</h1>
+    <p class="about-page__subtitle">{{ section.settings.subtitle }}</p>
+  </div>
+
+  <!-- Mission -->
+  <div class="about-page__mission">
+    <div class="about-page__mission-content">
+      <h2>Our Mission</h2>
+      <p>{{ section.settings.mission_text }}</p>
+    </div>
+    <div class="about-page__mission-visual">
+      <div class="about-page__stats-grid">
+        <div class="about-page__stat-card">
+          <span class="about-page__stat-number">10+</span>
+          <span class="about-page__stat-label">Age-Specific Kits</span>
+        </div>
+        <div class="about-page__stat-card">
+          <span class="about-page__stat-number">500+</span>
+          <span class="about-page__stat-label">Total Activities</span>
+        </div>
+        <div class="about-page__stat-card">
+          <span class="about-page__stat-number">50+</span>
+          <span class="about-page__stat-label">Expert Consultants</span>
+        </div>
+        <div class="about-page__stat-card">
+          <span class="about-page__stat-number">10K+</span>
+          <span class="about-page__stat-label">Happy Families</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <div class="about-page__values">
+    <div class="section-heading">
+      <h2>What We Believe In</h2>
+    </div>
+    <div class="about-page__values-grid">
+      {% for block in section.blocks %}
+        <div class="about-page__value-card" {{ block.shopify_attributes }}>
+          <span class="about-page__value-emoji">{{ block.settings.emoji }}</span>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="about-page__cta">
+    <h2>Ready to Spark Your Child's Potential?</h2>
+    <p>Explore our kits and find the perfect match for your child's age and interests.</p>
+    <a href="{{ routes.collections_url }}" class="btn btn--primary btn--large">Shop All Kits</a>
+  </div>
+</section>
+
+{% stylesheet %}
+  .about-page__hero {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .about-page__label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-md);
+  }
+
+  .about-page__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: var(--space-md);
+  }
+
+  .about-page__subtitle {
+    font-size: 1.0625rem;
+    color: var(--color-warm-gray);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Mission */
+  .about-page__mission {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    margin-bottom: var(--space-3xl);
+    align-items: center;
+  }
+
+  .about-page__mission-content h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .about-page__mission-content p {
+    font-size: 1rem;
+    color: var(--color-warm-gray);
+    line-height: 1.7;
+  }
+
+  .about-page__stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .about-page__stat-card {
+    text-align: center;
+    padding: var(--space-lg);
+    background: var(--color-cream);
+    border-radius: var(--radius-md);
+  }
+
+  .about-page__stat-number {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-xs);
+  }
+
+  .about-page__stat-label {
+    font-size: 0.75rem;
+    color: var(--color-warm-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+
+  /* Values */
+  .about-page__values {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .about-page__values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .about-page__value-card {
+    text-align: center;
+    padding: var(--space-xl);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .about-page__value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-page__value-emoji {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: var(--space-md);
+  }
+
+  .about-page__value-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .about-page__value-card p {
+    font-size: 0.875rem;
+    color: var(--color-warm-gray);
+    line-height: 1.5;
+  }
+
+  /* CTA */
+  .about-page__cta {
+    text-align: center;
+    padding: var(--space-3xl);
+    background: linear-gradient(135deg, var(--color-cream), #fde8f0);
+    border-radius: var(--radius-xl);
+  }
+
+  .about-page__cta h2 { margin-bottom: var(--space-sm); }
+
+  .about-page__cta p {
+    color: var(--color-warm-gray);
+    margin-bottom: var(--space-xl);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 768px) {
+    .about-page__mission { grid-template-columns: 1fr; }
+    .about-page__values-grid { grid-template-columns: 1fr; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "About Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Nurturing Growth, One Activity at a Time"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "We're a team of parents, educators, and child development experts who believe that the right activities at the right age can shape a child's future."
+    },
+    {
+      "type": "textarea",
+      "id": "mission_text",
+      "label": "Mission text",
+      "default": "Heart & Bloom was born from a simple question: how can we make developmental learning accessible, joyful, and effortless for every Indian family? Our answer was to create beautifully designed, research-backed activity kits that meet children exactly where they are — and help them bloom into who they're becoming."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Emoji",
+          "default": "🌱"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Age-Appropriate"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Every kit is designed for a specific developmental stage"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Page",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "emoji": "🌱",
+            "title": "Age-Appropriate Design",
+            "description": "Every activity targets specific milestones for your child's developmental stage"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "emoji": "🔬",
+            "title": "Research-Backed",
+            "description": "Created in collaboration with child psychologists and early education experts"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "emoji": "🛡️",
+            "title": "Safe & Sustainable",
+            "description": "100% non-toxic, eco-friendly materials that are safe for little hands"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "emoji": "💛",
+            "title": "Parent-Friendly",
+            "description": "Clear instructions and parent guides — no prep or expertise needed"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "emoji": "🎯",
+            "title": "Skill-Focused",
+            "description": "Each kit targets cognitive, motor, language, and social skills development"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "emoji": "🇮🇳",
+            "title": "Made in India",
+            "description": "Proudly designed and manufactured in India with local artisans"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

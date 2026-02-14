@@ -1,0 +1,184 @@
+{% layout none %}
+
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E8A0BF">
+
+    {% render 'css-variables' %}
+    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    {% render 'meta-tags' %}
+
+    {% style %}
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, var(--color-cream) 0%, #fde8f0 50%, #f0e6ff 100%);
+      }
+
+      .gift-card {
+        max-width: 480px;
+        width: 100%;
+        margin: 2rem auto;
+        text-align: center;
+        padding: 0 1rem;
+      }
+
+      .gift-card__brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .gift-card__brand-icon { font-size: 2rem; }
+
+      .gift-card__brand-name {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-charcoal);
+      }
+
+      .gift-card__card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 2.5rem 2rem;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        margin-bottom: 1.5rem;
+      }
+
+      .gift-card__image {
+        margin-bottom: 1.5rem;
+      }
+
+      .gift-card__image img {
+        display: inline-block;
+        border-radius: 12px;
+      }
+
+      .gift-card__balance {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--color-charcoal);
+        margin-bottom: 0.5rem;
+      }
+
+      .gift-card__expired {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: #f8d7da;
+        color: #721c24;
+        border-radius: 20px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+
+      .gift-card__expires {
+        font-size: 0.875rem;
+        color: var(--color-warm-gray);
+        margin-bottom: 1.5rem;
+      }
+
+      .gift-card__use {
+        font-size: 0.9375rem;
+        color: var(--color-warm-gray);
+        margin-bottom: 1rem;
+      }
+
+      .gift-card__code {
+        font-family: monospace;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        padding: 1rem 1.5rem;
+        background: var(--color-cream);
+        border-radius: 10px;
+        color: var(--color-charcoal);
+        display: inline-block;
+        margin-bottom: 1.5rem;
+        word-break: break-all;
+      }
+
+      .gift-card__wallet {
+        display: inline-block;
+      }
+
+      .gift-card__wallet img {
+        display: inline-block;
+      }
+
+      .gift-card__footer {
+        font-size: 0.8125rem;
+        color: var(--color-warm-gray);
+      }
+    {% endstyle %}
+
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    <main class="gift-card">
+      <div class="gift-card__brand">
+        <span class="gift-card__brand-icon">🌸</span>
+        <span class="gift-card__brand-name">Heart & Bloom</span>
+      </div>
+
+      <div class="gift-card__card">
+        <div class="gift-card__image">
+          {% if settings.logo %}
+            {{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name }}
+          {% else %}
+            <img
+              src="{{ 'gift-card/card.svg' | shopify_asset_url }}"
+              alt="{{ 'gift_card.card' | t }}"
+              width="280"
+              height="175"
+            >
+          {% endif %}
+        </div>
+
+        <p class="gift-card__balance">{{ gift_card.balance | money }}</p>
+
+        {% if gift_card.enabled == false or gift_card.expired %}
+          <p class="gift-card__expired">{{ 'gift_card.expired' | t }}</p>
+        {% endif %}
+
+        {% if gift_card.expires_on %}
+          {% assign expires_on = gift_card.expires_on | date: '%B %e, %Y' %}
+          <p class="gift-card__expires">
+            {{ 'gift_card.expires_on' | t: expires_on: expires_on }}
+          </p>
+        {% endif %}
+
+        <p class="gift-card__use">{{ 'gift_card.use_at_checkout' | t }}</p>
+        <p class="gift-card__code">{{ gift_card.code | format_code }}</p>
+
+        {% if gift_card.pass_url %}
+          <a href="{{ gift_card.pass_url }}" class="gift-card__wallet">
+            <img
+              src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
+              alt="{{ 'gift_card.add_to_apple_wallet' | t }}"
+              width="180"
+              height="54"
+            >
+          </a>
+        {% endif %}
+      </div>
+
+      <p class="gift-card__footer">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    </main>
+  </body>
+</html>

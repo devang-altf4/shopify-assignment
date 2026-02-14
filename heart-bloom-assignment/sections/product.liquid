@@ -1,0 +1,428 @@
+{% comment %}
+  Heart & Bloom — Product Page Section
+  High-conversion product page with image gallery, trust signals, expandable details
+{% endcomment %}
+
+<div class="product-page section-padding">
+  <div class="product-page__top">
+    <!-- Image gallery -->
+    <div class="product-page__gallery">
+      <div class="product-page__main-image" id="main-product-image">
+        {% if product.featured_image %}
+          {{ product.featured_image | image_url: width: 800 | image_tag: id: 'product-main-img' }}
+        {% else %}
+          <div class="product-page__placeholder">🧩</div>
+        {% endif %}
+      </div>
+      {% if product.images.size > 1 %}
+        <div class="product-page__thumbnails">
+          {% for image in product.images %}
+            <button
+              class="product-page__thumb {% if forloop.first %}product-page__thumb--active{% endif %}"
+              data-image-url="{{ image | image_url: width: 800 }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              {{ image | image_url: width: 120 | image_tag }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Product info -->
+    <div class="product-page__info">
+      {% if product.metafields.custom.age_range %}
+        <span class="badge badge--age">{{ product.metafields.custom.age_range }}</span>
+      {% endif %}
+
+      <h1 class="product-page__title">{{ product.title }}</h1>
+      <p class="product-page__price price">{{ product.price | money }}</p>
+
+      <!-- Trust signals -->
+      <div class="product-page__trust">
+        <div class="trust-indicator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>100% Safe & Non-Toxic</span>
+        </div>
+        <div class="trust-indicator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Free Shipping Across India</span>
+        </div>
+        <div class="trust-indicator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          <span>Easy 7-Day Returns</span>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="product-page__description">
+        {{ product.description }}
+      </div>
+
+      <hr class="divider">
+
+      <!-- Add to cart form -->
+      <div class="product-page__form">
+        {% form 'product', product %}
+          {% assign current_variant = product.selected_or_first_available_variant %}
+
+          <input type="hidden" name="return_to" value="/collections/all">
+
+          {% if product.variants.size > 1 %}
+            <div class="product-page__variants">
+              <label for="product-variant" class="product-page__label">Select Option:</label>
+              <select name="id" id="product-variant" class="product-page__select">
+                {% for variant in product.variants %}
+                  <option
+                    value="{{ variant.id }}"
+                    {% if variant == current_variant %}selected="selected"{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}
+                  >
+                    {{ variant.title }} - {{ variant.price | money }}{% unless variant.available %} — Sold Out{% endunless %}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          {% else %}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {% endif %}
+
+          <div class="product-page__quantity">
+            <label for="product-quantity" class="product-page__label">Quantity:</label>
+            <div class="product-page__qty-wrap">
+              <button type="button" class="product-page__qty-btn" id="qty-minus" aria-label="Decrease">−</button>
+              <input type="number" name="quantity" id="product-quantity" value="1" min="1" max="10" class="product-page__qty-input">
+              <button type="button" class="product-page__qty-btn" id="qty-plus" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          {% if current_variant.available %}
+            <button type="submit" class="btn btn--primary btn--full btn--large product-page__add-btn">
+              Add to Cart — {{ current_variant.price | money }}
+            </button>
+          {% else %}
+            <button type="button" class="btn btn--outline btn--full btn--large product-page__add-btn" disabled style="opacity:0.5;cursor:not-allowed;">
+              Sold Out
+            </button>
+          {% endif %}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Expandable sections -->
+  <div class="product-page__details">
+    <details class="product-page__accordion" open>
+      <summary class="product-page__accordion-trigger">
+        <span>What's Included</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="product-page__accordion-content">
+        <ul class="product-page__includes">
+          <li>📦 50+ Curated Activities</li>
+          <li>📖 Parent Guide Booklet</li>
+          <li>🎨 Art & Craft Supplies</li>
+          <li>🧩 Puzzles & Manipulatives</li>
+          <li>📝 Activity Cards with Instructions</li>
+          <li>🏷️ Progress Tracking Stickers</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="product-page__accordion">
+      <summary class="product-page__accordion-trigger">
+        <span>Skills Developed</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="product-page__accordion-content">
+        <div class="product-page__skills">
+          <span class="product-page__skill-tag">🧠 Cognitive</span>
+          <span class="product-page__skill-tag">🤲 Fine Motor</span>
+          <span class="product-page__skill-tag">💬 Language</span>
+          <span class="product-page__skill-tag">🎭 Creative</span>
+          <span class="product-page__skill-tag">🤝 Social</span>
+          <span class="product-page__skill-tag">🔬 Problem Solving</span>
+        </div>
+      </div>
+    </details>
+
+    <details class="product-page__accordion">
+      <summary class="product-page__accordion-trigger">
+        <span>Why Heart & Bloom?</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="product-page__accordion-content">
+        <p>Every Heart & Bloom kit is crafted by child development experts who understand that every age brings new possibilities. Our kits aren't just activities — they're thoughtfully designed experiences that make learning joyful and natural.</p>
+        <p style="margin-top:0.75rem">We use only safe, non-toxic, and eco-friendly materials because your child's wellbeing is our top priority.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Thumbnail gallery
+    const thumbs = document.querySelectorAll('.product-page__thumb');
+    const mainImg = document.getElementById('product-main-img');
+    if (thumbs.length && mainImg) {
+      thumbs.forEach(function(thumb) {
+        thumb.addEventListener('click', function() {
+          thumbs.forEach(function(t) { t.classList.remove('product-page__thumb--active'); });
+          thumb.classList.add('product-page__thumb--active');
+          mainImg.src = thumb.dataset.imageUrl;
+        });
+      });
+    }
+
+    // Quantity buttons
+    var qtyInput = document.getElementById('product-quantity');
+    var minus = document.getElementById('qty-minus');
+    var plus = document.getElementById('qty-plus');
+    if (qtyInput && minus && plus) {
+      minus.addEventListener('click', function() {
+        var val = parseInt(qtyInput.value) || 1;
+        if (val > 1) qtyInput.value = val - 1;
+      });
+      plus.addEventListener('click', function() {
+        var val = parseInt(qtyInput.value) || 1;
+        if (val < 10) qtyInput.value = val + 1;
+      });
+    }
+  })();
+</script>
+
+{% stylesheet %}
+  .product-page__top {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  /* Gallery */
+  .product-page__gallery {
+    position: sticky;
+    top: 5rem;
+    max-width: 420px;
+  }
+
+  .product-page__main-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-cream);
+    aspect-ratio: 3/4;
+    margin-bottom: var(--space-md);
+  }
+
+  .product-page__main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-page__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, var(--color-cream), #fde8f0);
+  }
+
+  .product-page__thumbnails {
+    display: flex;
+    gap: var(--space-sm);
+    overflow-x: auto;
+  }
+
+  .product-page__thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    padding: 0;
+    background: none;
+    flex-shrink: 0;
+    transition: border-color var(--transition-fast);
+  }
+
+  .product-page__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .product-page__thumb--active { border-color: var(--color-primary); }
+
+  /* Info */
+  .product-page__title { margin-bottom: var(--space-sm); }
+
+  .product-page__price { margin-bottom: var(--space-md); }
+
+  .product-page__trust {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--color-cream);
+    border-radius: var(--radius-md);
+  }
+
+  .product-page__description {
+    font-size: 0.9375rem;
+    color: var(--color-warm-gray);
+    line-height: 1.7;
+    margin-bottom: var(--space-md);
+  }
+
+  /* Form */
+  .product-page__label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    margin-bottom: var(--space-xs);
+  }
+
+  .product-page__select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .product-page__quantity { margin-bottom: var(--space-lg); }
+
+  .product-page__qty-wrap {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .product-page__qty-btn {
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    font-size: 1.125rem;
+    cursor: pointer;
+    color: var(--color-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-page__qty-input {
+    width: 48px;
+    height: 40px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    font-size: 0.875rem;
+    -moz-appearance: textfield;
+  }
+
+  .product-page__qty-input::-webkit-outer-spin-button,
+  .product-page__qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .product-page__add-btn {
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Accordions */
+  .product-page__details {
+    margin-top: var(--space-3xl);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .product-page__accordion {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .product-page__accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg) 0;
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .product-page__accordion-trigger::-webkit-details-marker { display: none; }
+
+  .product-page__accordion-trigger svg {
+    transition: transform var(--transition-base);
+    flex-shrink: 0;
+  }
+
+  .product-page__accordion[open] .product-page__accordion-trigger svg {
+    transform: rotate(180deg);
+  }
+
+  .product-page__accordion-content {
+    padding-bottom: var(--space-lg);
+    font-size: 0.9375rem;
+    color: var(--color-warm-gray);
+    line-height: 1.6;
+  }
+
+  .product-page__includes {
+    list-style: none;
+    padding: 0;
+  }
+
+  .product-page__includes li {
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-light-gray);
+  }
+
+  .product-page__includes li:last-child { border-bottom: none; }
+
+  .product-page__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .product-page__skill-tag {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-cream);
+    border-radius: var(--radius-xl);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  @media (max-width: 768px) {
+    .product-page__top {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    .product-page__gallery {
+      position: static;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

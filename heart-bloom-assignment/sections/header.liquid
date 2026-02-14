@@ -1,0 +1,280 @@
+{% comment %}
+  Heart & Bloom — Header Section
+  Mobile-first responsive header with hamburger menu
+{% endcomment %}
+
+<header class="header" id="header">
+  <div class="header__inner">
+    <!-- Mobile menu toggle -->
+    <button class="header__menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
+      <svg class="header__menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg class="header__close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <!-- Brand logo -->
+    <div class="header__brand">
+      <a href="{{ routes.root_url }}" class="header__logo-link">
+        <span class="header__logo-icon">🌸</span>
+        <span class="header__logo-text">
+          <span class="header__brand-name">Heart & Bloom</span>
+          <span class="header__tagline">Grow Through Play</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Desktop navigation -->
+    <nav class="header__nav" id="main-nav" aria-label="Main navigation">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}" class="header__nav-link {% if link.active %}header__nav-link--active{% endif %}">
+          {{ link.title }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <!-- Cart icon -->
+    <div class="header__actions">
+      <a href="{{ routes.cart_url }}" class="header__cart" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        {% if cart.item_count > 0 %}
+          <span class="header__cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile nav overlay -->
+  <div class="header__mobile-nav" id="mobile-nav">
+    <nav aria-label="Mobile navigation">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}" class="header__mobile-link {% if link.active %}header__mobile-link--active{% endif %}">
+          {{ link.title }}
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+
+<script>
+  (function() {
+    const toggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const menuIcon = toggle.querySelector('.header__menu-icon');
+    const closeIcon = toggle.querySelector('.header__close-icon');
+
+    toggle.addEventListener('click', function() {
+      const isOpen = mobileNav.classList.toggle('header__mobile-nav--open');
+      toggle.setAttribute('aria-expanded', isOpen);
+      menuIcon.style.display = isOpen ? 'none' : 'block';
+      closeIcon.style.display = isOpen ? 'block' : 'none';
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Sticky header
+    let lastScroll = 0;
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 60) {
+        header.classList.add('header--sticky');
+      } else {
+        header.classList.remove('header--sticky');
+      }
+      lastScroll = window.scrollY;
+    }, { passive: true });
+  })();
+</script>
+
+{% stylesheet %}
+  .header {
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    z-index: 100;
+    transition: box-shadow var(--transition-base);
+  }
+
+  .header--sticky {
+    position: sticky;
+    top: 0;
+    box-shadow: var(--shadow-md);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+    padding: 0 var(--page-margin);
+    max-width: var(--page-width);
+    margin: 0 auto;
+  }
+
+  /* Brand */
+  .header__brand { flex: 1; }
+
+  .header__logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--color-charcoal);
+  }
+
+  .header__logo-icon { font-size: 1.75rem; line-height: 1; }
+
+  .header__logo-text { display: flex; flex-direction: column; }
+
+  .header__brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-charcoal);
+  }
+
+  .header__tagline {
+    font-size: 0.6875rem;
+    color: var(--color-primary-dark);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Desktop nav */
+  .header__nav {
+    display: none;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .header__nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    text-decoration: none;
+    position: relative;
+    padding: 0.25rem 0;
+    transition: color var(--transition-fast);
+  }
+
+  .header__nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    border-radius: 1px;
+    transition: width var(--transition-base);
+  }
+
+  .header__nav-link:hover::after,
+  .header__nav-link--active::after { width: 100%; }
+
+  .header__nav-link:hover,
+  .header__nav-link--active { color: var(--color-primary-dark); }
+
+  /* Cart */
+  .header__actions { display: flex; align-items: center; gap: 1rem; }
+
+  .header__cart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--color-charcoal);
+    transition: color var(--transition-fast);
+  }
+
+  .header__cart:hover { color: var(--color-primary-dark); }
+
+  .header__cart-count {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hamburger toggle */
+  .header__menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    color: var(--color-charcoal);
+    margin-right: 0.75rem;
+  }
+
+  /* Mobile nav */
+  .header__mobile-nav {
+    display: none;
+    position: fixed;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    z-index: 99;
+    padding: var(--space-xl) var(--page-margin);
+  }
+
+  .header__mobile-nav--open { display: block; }
+
+  .header__mobile-link {
+    display: block;
+    padding: var(--space-md) 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border);
+    transition: color var(--transition-fast);
+  }
+
+  .header__mobile-link:hover,
+  .header__mobile-link--active { color: var(--color-primary-dark); }
+
+  /* Desktop: hide hamburger, show nav */
+  @media (min-width: 769px) {
+    .header__menu-toggle { display: none; }
+    .header__nav { display: flex; }
+    .header__inner { height: 4.5rem; }
+    .header__brand-name { font-size: 1.375rem; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

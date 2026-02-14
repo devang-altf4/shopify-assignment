@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My daughter absolutely loves her kit! The activities are perfectly suited for her age and keep her engaged for hours.",
+            "name": "Priya M.",
+            "detail": "Mom of a 2-year-old",
+            "rating": 5
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "As a first-time parent, I was looking for something expert-backed. Heart & Bloom delivered exactly that.",
+            "name": "Rahul S.",
+            "detail": "Dad of a 1-year-old",
+            "rating": 5
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "We've tried other activity kits before, but nothing compares to the thoughtfulness in every Heart & Bloom kit.",
+            "name": "Ananya K.",
+            "detail": "Mom of 3-year-old twins",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "heading": "What Parents Say",
+        "subheading": "Real feedback from families who love Heart & Bloom"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "testimonials"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+    "name": "FAQ",
+    "sections": {
+        "main": {
+            "type": "faq-section",
+            "blocks": {
+                "q1": {
+                    "type": "question",
+                    "settings": {
+                        "question": "What age groups do you cater to?",
+                        "answer": "<p>We offer developmental activity kits for children aged 0 to 10 years. Each kit is specifically designed for a one-year age range to ensure all activities are perfectly suited for your child's developmental stage.</p>"
+                    }
+                },
+                "q2": {
+                    "type": "question",
+                    "settings": {
+                        "question": "What's included in each kit?",
+                        "answer": "<p>Each kit includes 50+ curated activities, a parent guide booklet, art & craft supplies, puzzles & manipulatives, activity cards with detailed instructions, and progress tracking stickers. Everything you need for months of purposeful play!</p>"
+                    }
+                },
+                "q3": {
+                    "type": "question",
+                    "settings": {
+                        "question": "Are the materials safe for children?",
+                        "answer": "<p>Absolutely! All materials used in our kits are 100% non-toxic, BPA-free, and tested to meet international child safety standards. We use eco-friendly, sustainable materials wherever possible.</p>"
+                    }
+                },
+                "q4": {
+                    "type": "question",
+                    "settings": {
+                        "question": "How much does a kit cost?",
+                        "answer": "<p>Each Heart & Bloom kit is priced at ₹5,500. This includes free shipping across India. Given the 50+ activities and months of developmental play, it works out to incredible value.</p>"
+                    }
+                },
+                "q5": {
+                    "type": "question",
+                    "settings": {
+                        "question": "Do you offer free shipping?",
+                        "answer": "<p>Yes! We offer free shipping on all orders across India. Your kit will typically arrive within 5-7 business days.</p>"
+                    }
+                },
+                "q6": {
+                    "type": "question",
+                    "settings": {
+                        "question": "What is your return policy?",
+                        "answer": "<p>We offer a hassle-free 7-day return policy. If you're not completely satisfied with your kit, simply contact us within 7 days of delivery for a full refund or exchange.</p>"
+                    }
+                },
+                "q7": {
+                    "type": "question",
+                    "settings": {
+                        "question": "Can I buy kits for multiple age groups?",
+                        "answer": "<p>Of course! Many families purchase multiple kits for siblings or to have activities ready as their child grows. Each kit is independently designed, so they complement each other beautifully.</p>"
+                    }
+                },
+                "q8": {
+                    "type": "question",
+                    "settings": {
+                        "question": "Who designs the activities?",
+                        "answer": "<p>Our activities are designed in collaboration with child psychologists, early childhood educators, and developmental specialists. Every activity is research-backed to target specific developmental milestones.</p>"
+                    }
+                }
+            },
+            "block_order": [
+                "q1",
+                "q2",
+                "q3",
+                "q4",
+                "q5",
+                "q6",
+                "q7",
+                "q8"
+            ],
+            "settings": {
+                "heading": "Frequently Asked Questions",
+                "subheading": "Everything you need to know about Heart & Bloom kits"
+            }
+        }
+    },
+    "order": [
+        "main"
+    ]
+}

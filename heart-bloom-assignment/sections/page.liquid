@@ -1,0 +1,68 @@
+{% comment %}
+  Heart & Bloom — Default Page Section
+  Clean branded page layout for generic content pages
+{% endcomment %}
+
+<section class="default-page section-padding">
+  <div class="default-page__header section-heading">
+    <h1>{{ page.title }}</h1>
+  </div>
+
+  {% if page.content != blank %}
+    <div class="default-page__content rte">
+      {{ page.content }}
+    </div>
+  {% endif %}
+</section>
+
+{% stylesheet %}
+  .default-page__content {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-warm-gray);
+  }
+
+  .default-page__content h2,
+  .default-page__content h3 {
+    color: var(--color-charcoal);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+  }
+
+  .default-page__content p {
+    margin-bottom: var(--space-md);
+  }
+
+  .default-page__content ul,
+  .default-page__content ol {
+    padding-left: 1.5rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .default-page__content li {
+    margin-bottom: var(--space-sm);
+  }
+
+  .default-page__content a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+
+  .default-page__content a:hover {
+    color: var(--color-charcoal);
+  }
+
+  .default-page__content img {
+    border-radius: var(--radius-md);
+    margin: var(--space-lg) 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,127 @@
+{% comment %}
+  Heart & Bloom — Collections List Section
+  Branded grid of all collections
+{% endcomment %}
+
+<section class="collections-page section-padding">
+  <div class="collections-page__header section-heading">
+    <h1>Our Collections</h1>
+    <p>Explore our range of developmental activity kits designed for every age</p>
+  </div>
+
+  <div class="collections-page__grid">
+    {% for collection in collections %}
+      <a href="{{ collection.url }}" class="collection-card card">
+        <div class="collection-card__image">
+          {% if collection.featured_image %}
+            {{ collection.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+          {% else %}
+            <div class="collection-card__placeholder">🌸</div>
+          {% endif %}
+        </div>
+        <div class="collection-card__content">
+          <h3 class="collection-card__title">{{ collection.title }}</h3>
+          {% if collection.description != blank %}
+            <p class="collection-card__desc">{{ collection.description | strip_html | truncatewords: 15 }}</p>
+          {% endif %}
+          <span class="collection-card__count">{{ collection.products_count }} {{ collection.products_count | pluralize: 'kit', 'kits' }}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .collections-page__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .collection-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--color-border);
+  }
+
+  .collection-card__image {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-cream);
+    aspect-ratio: 16/10;
+  }
+
+  .collection-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .collection-card:hover .collection-card__image img {
+    transform: scale(1.05);
+  }
+
+  .collection-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--color-cream), #fde8f0);
+  }
+
+  .collection-card__content {
+    padding: var(--space-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .collection-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+    color: var(--color-charcoal);
+  }
+
+  .collection-card__desc {
+    font-size: 0.8125rem;
+    color: var(--color-warm-gray);
+    line-height: 1.5;
+    margin-bottom: var(--space-sm);
+    flex: 1;
+  }
+
+  .collection-card__count {
+    font-size: 0.75rem;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 768px) {
+    .collections-page__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .collections-page__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collections List",
+  "settings": []
+}
+{% endschema %}
